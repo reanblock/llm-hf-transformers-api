@@ -1,7 +1,3 @@
-"""
-
-"""
-
 from huggingface_hub import login
 from transformers import AutoTokenizer, AutoModelForCausalLM, TextStreamer, QuantoConfig
 from dotenv import load_dotenv
@@ -25,6 +21,7 @@ messages = [
 ]
 
 # Quantization config — using optimum-quanto (Mac/MPS-compatible replacement for bitsandbytes)
+# NOTE: This appears to silently fail on a Mac M3 Max (i.e. everything runs WITOUT quantization)
 quant_config = QuantoConfig(weights="int8")
 
 # Tokenizer
@@ -98,14 +95,10 @@ messages = [
     {"role": "user", "content": "Tell a joke about an aspiring LLM engineer and a security researcher"}
 ]
 
+# Uncomment any of these generate callsto try with other models
+
 # generate(LLAMA, messages)
-
-# Uncomment to try with other models
-
 # generate(PHI, messages)
-
 # generate(GEMMA, messages, quant=False)
-
 # generate(QWEN, messages)
-
 # generate(DEEPSEEK, messages, quant=False, max_new_tokens=500)
